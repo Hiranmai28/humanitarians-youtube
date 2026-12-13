@@ -1,39 +1,39 @@
-### Week 5 - November 21 to November 28, 2026
-
-## RL Research Direction and Environment Feasibility
+### Week 6 - November 29 to December 5, 2026
+## RL Teaching Environment Development and Benchmarking (v0.1)
 
 ### Overview
 
-This week focused on expanding ImmuneUnite from cross-disease machine learning research toward a reinforcement learning environment for adaptive healthcare education, emphasizing sequential decision-making, learner simulation, and measurable learning outcomes.
+This week focused on implementing the first functional version of ImmuneUnite's reinforcement learning environment, introducing simulated learners, structured teaching actions, and a reproducible evaluation framework.
 
 ### Key Contributions and Outcomes
 
-- **Research Direction:** Reviewed the limitations of previous cross-disease models and identified adaptive healthcare education as a potential application for reinforcement learning.
-- **Clinical Knowledge Exploration:** Investigated RA, PsA, SLE, and osteoarthritis, focusing on overlapping symptoms, disease characteristics, and common misconceptions.
-- **RL Environment Design:** Outlined a preliminary environment involving simulated learner states, teaching actions, reward functions, and sequential interactions.
-- **Evaluation Framework:** Identified conventional AI tutoring and rule-based adaptive strategies as potential baselines, with learning improvement, misconception correction, factual accuracy, and generalization as evaluation criteria.
-- **Research Findings:** Established that the main contribution should be evaluating whether learned teaching policies improve educational decision-making rather than simply generating medical explanations.
+- **RL Environment Development:** Built v0.1 with eight interconnected educational concepts covering RA, PsA, and SLE, including prerequisites and misconception handling.
+- **Learner Simulation:** Implemented Bayesian Knowledge Tracing (BKT) with four simulated learner styles to model knowledge acquisition and different learning preferences.
+- **Teaching Policy Development:** Defined six teaching actions and trained a tabular Q-learning policy using a reward based on hidden post-test improvement.
+- **Benchmarking and Evaluation:** Compared Q-learning against random, rule-based, and adaptive rule-based strategies using 5,000 simulated learners per approach and a shifted evaluation simulator.
+- **Experimental Findings:** Q-learning achieved a mean post-test score of 0.560, outperforming basic baselines but remaining comparable to the strongest time-matched rule-based strategy (0.562). Performance declined under distribution shift, revealing limitations in generalization and personalization.
+- **Research Reliability:** Addressed reward hacking, sparse rewards, simulator calibration, and unfair baseline comparisons.
 
 ### Hours Breakdown
 
 | **Activity** | **Hours** |
 |---|---:|
-| Review of ML findings and research direction | 5 |
-| Arthritis research and educational concepts | 6 |
-| RL environment feasibility and technical design | 7 |
-| Evaluation framework and research documentation | 5 |
+| RL environment and concept map development | 8 |
+| Learner simulation and reward design | 7 |
+| Q-learning implementation and benchmarking | 8 |
+| Evaluation, debugging, and research documentation | 7 |
 | Weekly team meeting and preparation | 2 |
-| **Total Estimated Hours** | **25** |
+| **Total Estimated Hours** | **32** |
 
 ### Supporting Evidence
 
-- [ImmuneUnite Research Repository](https://github.com/Nenyax-AI/team-work/tree/main/projects/causal-science/ImmuneUnite)
+- [ImmuneUnite Project Repository](https://github.com/Nenyax-AI/team-work/tree/main/projects/causal-science/ImmuneUnite)
 - [Research Progress Log](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/ImmuneUnite/lab-work-progress.md)
-- [Week 5 Progress Video](https://drive.google.com/drive/folders/1-uUBHz1MzCOlViA6czIHqww5NBB29VsC)
+- [Week 6 Progress Video](https://drive.google.com/drive/folders/16qRj1PTOJoajFHWVKzEMLlpzzCWuAS_z)
 
 ### Challenges
 
-- **Limited Learner Data:** Lack of relevant learner-interaction datasets complicated the design of realistic simulations.
-- **Reward Design:** Translating knowledge improvement and misconception correction into reliable reward signals required careful consideration.
-- **Evaluation Reliability:** Ensuring medical accuracy and distinguishing simulated learning performance from real-world educational effectiveness remained important constraints.
-
+- **Limited Personalization:** Q-learning selected similar teaching strategies across learner styles because its observations did not adequately capture learner differences.
+- **Generalization:** Performance declined on the shifted simulator, indicating sensitivity to training assumptions.
+- **State Representation:** The environment did not expose remaining session time, contributing to inefficient teaching decisions.
+- **Medical Validation:** Educational content required further verification against authoritative medical sources, and simulation results could not establish real-world effectiveness.
